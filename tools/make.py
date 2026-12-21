@@ -4,9 +4,10 @@
 Из boxes.json делает:
   k/<номер>/index.html          — страница коробки (короткий адрес, он зашит в QR)
   labels/<номер>_100x100.pdf    — бирка на коробку: QR, номер, название, главные позиции
+  labels/<номер>_58x58.pdf      — малая бирка: QR и номер (рулон 58×58)
   labels/<номер>_50x50.pdf      — малая бирка: QR и номер
   labels/<номер>_*_203dpi.zpl   — то же для Zebra напрямую (картинкой, шрифты принтера не нужны)
-  labels/all_100x100.pdf, labels/all_50x50.pdf — все бирки одним файлом
+  labels/all_<размер>.pdf — все бирки одним файлом
 
 Запуск из любого места:  python3 tools/make.py [--dpi 203|300] [--no-zpl]
 Нужно: pip install reportlab segno pillow; для ZPL — pdftoppm (poppler-utils).
@@ -225,26 +226,29 @@ def draw_100(c, b, url, dpi):
         L.text(M, yb, f'+ ещё {rest} — полный список по QR', 'PTN', fs - 2)
 
 
-def draw_50(c, b, url, dpi):
-    W = H = 50.0
-    L = Label(c, H)
-    mat, _ = qr_matrix(url)
-    mod = module_mm(len(mat), 34, dpi)
-    q = len(mat) * mod
-    top = 3.5
-    L.qr((W - q) / 2, top, mat, mod)
-    y_base = H - 3.5
-    cap_max = y_base - (top + q + 2.5)
-    size = min(fit_size(b['id'], 'PT-Bold', W - 8, 80), cap_max / CAP / PT)
-    L.text(W / 2, y_base, b['id'], 'PT-Bold', size, 'center')
+def draw_small(side):
+    """Малая бирка: QR и номер. 50×50 — под полки и мелочь, 58×58 — рулон, что сейчас в Zebra."""
+    def draw(c, b, url, dpi):
+        W = H = float(side)
+        L = Label(c, H)
+        mat, _ = qr_matrix(url)
+        mod = module_mm(len(mat), side * 0.68, dpi)
+        q = len(mat) * mod
+        top = side * 0.07
+        L.qr((W - q) / 2, top, mat, mod)
+        y_base = H - side * 0.07
+        cap_max = y_base - (top + q + side * 0.05)
+        size = min(fit_size(b['id'], 'PT-Bold', W - side * 0.16, 90), cap_max / CAP / PT)
+        L.text(W / 2, y_base, b['id'], 'PT-Bold', size, 'center')
+    return draw
 
 
-SIZES = {'100x100': (100, draw_100), '50x50': (50, draw_50)}
+SIZES = {'100x100': (100, draw_100), '58x58': (58, draw_small(58)), '50x50': (50, draw_small(50))}
 
 
 def make_pdf(path, boxes, site, kind, dpi):
     side, draw = SIZES[kind]
-    c = canvas.Canvas(str(path), pagesize=(side * mm, side * mm), pageCompression=1)
+    c = canvas.Canvas(str(path), pagesize=(side * mm, side * mm), pageCompression=1, invariant=1)
     c.setTitle(f'Бирки {kind} мм')
     c.setAuthor('Каталог инструментов')
     for b in boxes:
