@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" data-page="404">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Не найдено — Инструменты</title>
+<script>
+  // корень сайта: /instrumenty/ на GitHub Pages, / на своём домене
+  (function () {
+    var r = /^\/instrumenty(\/|$)/.test(location.pathname) ? '/instrumenty/' : '/';
+    document.documentElement.setAttribute('data-root', r);
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = r + 'assets/style.css';
+    document.head.appendChild(l);
+  })();
+</script>
+</head>
+<body>
+<main id="app"><p class="loading">Загрузка…</p></main>
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = document.documentElement.getAttribute('data-root') + 'assets/app.js';
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
