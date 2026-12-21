@@ -209,6 +209,7 @@
       (items.length ? '' : '<div class="empty">Коробка пустая.</div>') +
       '<div class="labels">Бирки для печати: ' +
         '<a href="' + ROOT + 'labels/' + b.id + '_100x100.pdf">100×100 мм (PDF)</a>' +
+        '<a href="' + ROOT + 'labels/' + b.id + '_58x58.pdf">58×58 мм (PDF)</a>' +
         '<a href="' + ROOT + 'labels/' + b.id + '_50x50.pdf">50×50 мм (PDF)</a></div>';
 
     if (hlIdx >= 0) {
