@@ -1,0 +1,94 @@
+:root {
+  --bg: #f6f5f2;
+  --card: #ffffff;
+  --text: #1b1b1b;
+  --muted: #666;
+  --line: #e2e0da;
+  --accent: #1f5fbf;
+  --hl: #fff2b3;
+  --warn-bg: #fff4d6;
+  --warn-line: #e8c25a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --card: #222;
+    --text: #eee;
+    --muted: #a0a0a0;
+    --line: #353535;
+    --accent: #7fb0ff;
+    --hl: #4a4220;
+    --warn-bg: #3a3218;
+    --warn-line: #8a7230;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 19px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 14px 14px 48px; }
+a { color: var(--accent); text-decoration: none; }
+h1 { font-size: 1.5em; margin: 6px 0 12px; line-height: 1.15; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85em; }
+.loading { color: var(--muted); padding: 24px 0; }
+
+/* поиск */
+.search { position: sticky; top: 0; background: var(--bg); padding: 8px 0 10px; z-index: 2; }
+.search input {
+  width: 100%;
+  font-size: 1.1em;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input:focus { border-color: var(--accent); }
+.summary { margin: 4px 2px 12px; color: var(--muted); font-size: 0.9em; }
+
+/* карточки и списки */
+.list { list-style: none; margin: 0; padding: 0; }
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+a.card:active { background: var(--hl); }
+.row { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.row .name { font-weight: 600; }
+.qty { white-space: nowrap; font-weight: 600; }
+.boxid { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.where { color: var(--muted); font-size: 0.88em; margin-top: 2px; }
+.note { color: var(--muted); font-size: 0.88em; margin-top: 2px; }
+mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* страница коробки */
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.95em; }
+.bigid { font-size: 3.2em; font-weight: 800; letter-spacing: 0.02em; line-height: 1; margin: 6px 0 4px; }
+.place { font-size: 1.05em; margin: 8px 0 2px; }
+.banner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 0.92em;
+}
+.items .card { padding: 12px 14px; }
+.items .card.hl { background: var(--hl); }
+.labels { margin-top: 22px; font-size: 0.9em; color: var(--muted); }
+.labels a { display: inline-block; margin: 6px 14px 0 0; }
+.empty { padding: 18px 4px; color: var(--muted); }
